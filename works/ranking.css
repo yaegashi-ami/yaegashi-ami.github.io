@@ -1,0 +1,32 @@
+#ranking-demo {container-type:inline-size;color:#272d30}
+#ranking-demo>div {background:white;border-radius:20px;padding:clamp(16px,2.5vw,36px);display:grid;gap:28px}
+@container (min-width:700px){#ranking-demo>div {grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+#ranking-demo section {min-width:0;margin:0}
+#ranking-demo h3 {font-size:17px;margin:0;line-height:1.4}
+#ranking-demo p,.demo-note {font-size:13px;line-height:1.7;color:#586361;margin:8px 0}
+#ranking-demo ol {list-style:none;padding:0;margin:16px 0}
+#ranking-demo li,[data-drag-preview] {display:flex;align-items:center;gap:8px;border-radius:10px;border:1px solid #d9e0da;background:white;padding:6px 8px;min-height:44px;position:relative;user-select:none}
+#ranking-demo li+li {margin-top:6px}
+#ranking-demo .cursor-grab {cursor:grab;touch-action:pinch-zoom}
+#ranking-demo .opacity-40 {opacity:.45}
+:is(#ranking-demo,[data-drag-preview]) .flex-1 {flex:1;font-size:14px}
+:is(#ranking-demo,[data-drag-preview]) .size-6 {border-radius:50%;color:#147340;background:#e7f2e2;text-align:center;width:24px;font-size:14px}
+:is(#ranking-demo,[data-drag-preview]) .ms-fill {font-family:Arial,sans-serif}
+:is(#ranking-demo,[data-drag-preview]) button {border-radius:8px;height:36px;width:32px;font:20px Arial;color:#147340}
+#ranking-demo button:enabled:hover {background:#e7f2e2}
+#ranking-demo input {accent-color:#147340}
+#ranking-demo label {font-size:14px}
+#ranking-demo table {width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+#ranking-demo .overflow-hidden {overflow:hidden;border:1px solid #d9e0da;border-radius:12px;margin-top:16px}
+#ranking-demo td,#ranking-demo th {padding:10px 3px;text-align:center}
+#ranking-demo th:first-child {text-align:left;padding-left:8px;font-weight:500}
+#ranking-demo td {border-top:1px solid #e9eeea;color:#147340}
+#ranking-demo thead {background:#f3f5f1}
+#ranking-demo .justify-between {display:flex;align-items:center;justify-content:space-between}
+#ranking-demo .text-xs {font-size:12px}
+#ranking-demo .text-main {color:#147340}
+.text-emerald-500 {color:#12805b}.text-sky-600 {color:#0074a7}.text-violet-600 {color:#7955b5}
+#ranking-demo .sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[data-drop-indicator] {position:absolute;left:0;right:0;top:-4px;height:2px;background:#158450}
+[data-drop-indicator][class*="bottom"] {top:auto;bottom:-4px}
+[data-drag-preview] {position:fixed;z-index:100;pointer-events:none}
