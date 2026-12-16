@@ -11,6 +11,7 @@ h1 {font-size:clamp(36px,4vw,92px);line-height:1.2;word-break:auto-phrase;overfl
 .intro p.role {/* font-size:clamp(12px,.94vw,16px); *//* font-weight:700; *//* margin:0 0 2.2em; */}
 .gallery {--image-height:calc(100dvh - var(--bar) - 24px);--gap:clamp(12px,1.6vw,40px);min-width:0;padding:var(--edge) var(--edge) 0 0}
 #project-10 .gallery {--image-height: auto;}
+.gallery :target {scroll-margin-top:calc(var(--bar) + 12px)}
 .gallery section+section {margin-top:var(--gap)}
 .grid {display:grid;align-items:start;gap:var(--gap)}
 .cols2 {grid-template-columns:repeat(2,minmax(0,1fr))}
