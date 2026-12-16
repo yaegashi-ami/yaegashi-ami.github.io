@@ -16,14 +16,16 @@
 }
 .categories[hidden] { display: none; }
 .categories button {
-  font: inherit;
   font-weight: 700;
   border: 1px solid var(--cover);
   border-radius: 100px;
-  padding: 7px 15px;
+  padding: .25rem .75rem;
   color: var(--cover);
-  background: transparent;
+  background: #ffffff;
   cursor: pointer;
+}
+.categories button:hover {
+  background:#eaf4ee;
 }
 .categories button[aria-pressed="true"] { background: var(--cover); color: white; }
 .catalog a::after { content: none; }
@@ -48,9 +50,9 @@ li[data-kind="Webサイト"] .thumb { object-fit: cover; object-position: center
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--paper);
-  color: var(--cover);
-  border: 1px solid currentColor;
+  background: var(--cover);
+  color: var(--paper);
+  border: none;
 }
 .tile-icon {
   position: absolute;
@@ -96,10 +98,10 @@ html:has(.image-overlay[open]) { overflow: hidden; }
 .close-preview {
   position: fixed;
   right: max(10px, env(safe-area-inset-right));
-  top: max(6px, env(safe-area-inset-top));
-  width: 42px;
-  height: 42px;
-  padding: 0;
+  top: max(8px, env(safe-area-inset-top));
+  width: 36px;
+  height: 36px;
+  padding: 0px;
   cursor: pointer;
 }
 .period-mark { background: #2a1e81; padding: 12%; }
