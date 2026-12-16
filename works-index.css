@@ -1,0 +1,106 @@
+.catalog {
+  margin-inline: auto;
+  max-width: 1480px;
+  padding: clamp(32px, 6vw, 88px) var(--gutter);
+}
+.catalog h1 {
+  color: var(--cover);
+  font-size: clamp(30px, 5vw, 72px);
+  line-height: 1.2;
+}
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 24px clamp(40px, 6vw, 80px);
+}
+.categories[hidden] { display: none; }
+.categories button {
+  font: inherit;
+  font-weight: 700;
+  border: 1px solid var(--cover);
+  border-radius: 100px;
+  padding: 7px 15px;
+  color: var(--cover);
+  background: transparent;
+  cursor: pointer;
+}
+.categories button[aria-pressed="true"] { background: var(--cover); color: white; }
+.catalog a::after { content: none; }
+.tiles {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px clamp(12px, 2vw, 30px);
+}
+.tiles a { display: block; color: var(--cover); }
+.thumb { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border: 1px solid transparent; background: white; border-radius: 8px; }
+li[data-kind="Webサイト"] .thumb { object-fit: cover; object-position: center top; }
+@media (hover: hover) {
+  .tiles a:hover .thumb { border-color: var(--cover); }
+}
+.tiles a:focus-visible .thumb { border-color: var(--cover); }
+@media (max-width: 700px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.tile-icon, .close-preview {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--cover);
+  border: 1px solid currentColor;
+}
+.tile-icon {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+}
+.tile-icon svg, .close-preview svg {
+  width: 60%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.zoom-link { cursor: zoom-in; }
+.zoom-link .tile-icon { visibility: hidden; }
+.zoom-link:is(:hover, :focus-visible) .tile-icon { visibility: visible; }
+html:has(.image-overlay[open]) { overflow: hidden; }
+.image-overlay {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: calc(100vw - 40px);
+  max-height: calc(100dvh - 100px);
+  overscroll-behavior: contain;
+}
+.image-overlay::backdrop { background: rgb(15 27 21 / 85%); }
+.full-image {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 100px);
+}
+.image-overlay.long-preview .full-image {
+  width: min(650px, calc(100vw - 40px));
+  max-height: none;
+}
+.close-preview {
+  position: fixed;
+  right: max(10px, env(safe-area-inset-right));
+  top: max(6px, env(safe-area-inset-top));
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  cursor: pointer;
+}
+.period-mark { background: #2a1e81; padding: 12%; }
+.player-art { background: #223fe4; object-fit: cover; object-position: center; }
